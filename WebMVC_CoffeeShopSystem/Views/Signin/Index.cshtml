@@ -358,13 +358,13 @@
                 buttonAccept.style.backgroundColor = "#ed6755";
                 if (data.flagSuccess) {
                     if (data.flagSendding == true) {
-                        $('#iconModal').attr('src', "~/Content/assets/images/icons/iconEmail.png");
+                        $('#iconModal').attr('src', "/Content/assets/images/icons/iconEmail.png");
                         buttonAccept.style.backgroundColor = "#44cd55";
                     } else {
-                        $('#iconModal').attr('src', "~/Content/assets/images/icons/errorIcon.png");
+                        $('#iconModal').attr('src', "/Content/assets/images/icons/errorIcon.png");
                     }
                 } else {
-                    $('#iconModal').attr('src', "~/Content/assets/images/icons/errorIcon.png");
+                    $('#iconModal').attr('src', "/Content/assets/images/icons/errorIcon.png");
                     $('#messageModal').text("There Are Some Errors Please Try Back");
                 }
                 $('#modalAlert').fadeIn(500);

@@ -902,6 +902,7 @@
     <Content Include="Content\assetsSeller\img\img-shadow.gvdesign" />
     <Content Include="Areas\Supplier\Views\web.config" />
     <Content Include="Areas\Supplier\Views\Dashboard\Index.cshtml" />
+    <Content Include="Areas\Supplier\Views\Revenues\Index.cshtml" />
     <Content Include="Areas\Supplier\Views\Login\Index.cshtml" />
     <Content Include="Content\assetsLoginSeller\css\.DS_Store" />
     <Content Include="Content\assetsLoginSeller\css\bootstrap.min.css.map" />
