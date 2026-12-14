@@ -44,7 +44,13 @@ namespace WebMVC_CoffeeShopSystem.Controllers
             if (reqCookies != null)
             {
                 var idAccount = reqCookies["userId"].ToString().AsInt();
-                ViewBag.lstInvoiceDetails = InvoiceDao.Instance.GetInvoiceDetails(idAccount, id);
+                var invoice = InvoiceDao.Instance.GetInvoiceDetails(idAccount, id);
+                if (invoice == null || invoice.idAccount != idAccount)
+                {
+                    return RedirectToAction("Index");
+                }
+                ViewBag.lstInvoiceDetails = invoice;
+                ViewBag.delivery = AccountDao.Instance.GetDeliveryInfo(idAccount);
                 return View();
             }
             else

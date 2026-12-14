@@ -103,5 +103,55 @@ namespace WebAPI_CoffeeShop.Repositories
             }
             return query;
         }
+        public const int MaxAddressLength = 200; // Address.address is varchar(200)
+
+        public DeliveryInfoView GetDeliveryInfo(int idAccount)
+        {
+            using (var context = new CoffeeShopSystemEntities())
+            {
+                var account = context.Accounts.Where(a => a.id == idAccount).FirstOrDefault();
+                if (account == null)
+                {
+                    return null;
+                }
+                return new DeliveryInfoView
+                {
+                    idAccount = account.id,
+                    name = account.name,
+                    phone = account.phone,
+                    addresses = context.Addresses.Where(a => a.idAccount == idAccount)
+                        .OrderByDescending(a => a.status).ThenByDescending(a => a.id)
+                        .Select(a => new AddressView { id = a.id, address = a.address1, isDefault = a.status == true })
+                        .ToList(),
+                };
+            }
+        }
+
+        /// <summary>Saves a new address for the account (the first one becomes the default) or returns the existing identical one.</summary>
+        public AddressView AddAddress(int idAccount, string address)
+        {
+            var text = (address ?? "").Trim();
+            if (text.Length == 0 || text.Length > MaxAddressLength)
+            {
+                return null;
+            }
+            using (var context = new CoffeeShopSystemEntities())
+            {
+                if (!context.Accounts.Any(a => a.id == idAccount))
+                {
+                    return null;
+                }
+                var existing = context.Addresses.Where(a => a.idAccount == idAccount && a.address1 == text).FirstOrDefault();
+                if (existing != null)
+                {
+                    return new AddressView { id = existing.id, address = existing.address1, isDefault = existing.status == true };
+                }
+                var isFirst = !context.Addresses.Any(a => a.idAccount == idAccount);
+                var row = new Address { idAccount = idAccount, address1 = text, status = isFirst };
+                context.Addresses.Add(row);
+                context.SaveChanges();
+                return new AddressView { id = row.id, address = row.address1, isDefault = isFirst };
+            }
+        }
     }
 }

@@ -116,6 +116,10 @@ namespace WebAPI_CoffeeShop.Repositories
         {
             InvoiceView query = new InvoiceView();
             InvoiceView getInvoiceInfor = GetAllInvoiceInfor(idAccount).Where(x => x.id == idInvoice).FirstOrDefault();
+            if (getInvoiceInfor == null)
+            {
+                return null; // not an invoice of this account
+            }
 
             InvoiceView item = new InvoiceView();
             item.id = getInvoiceInfor.id;

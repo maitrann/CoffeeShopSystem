@@ -108,5 +108,34 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
                 return prodInfo;
             }
         }
+        public DeliveryInfoView GetDeliveryInfo(int idAccount)
+        {
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpResponseMessage Res = client.GetAsync(accountUrl.GetDeliveryInfo + "?idAccount=" + idAccount).GetAwaiter().GetResult();
+                if (!Res.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+                return JsonConvert.DeserializeObject<DeliveryInfoView>(Res.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+            }
+        }
+        public AddressView AddAddress(int idAccount, string address)
+        {
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                var body = new StringContent(JsonConvert.SerializeObject(address ?? ""), System.Text.Encoding.UTF8, "application/json");
+                HttpResponseMessage Res = client.PostAsync(accountUrl.AddAddress + "?idAccount=" + idAccount, body).GetAwaiter().GetResult();
+                if (!Res.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+                return JsonConvert.DeserializeObject<AddressView>(Res.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+            }
+        }
     }
 }

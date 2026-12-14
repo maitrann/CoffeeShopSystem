@@ -534,7 +534,8 @@
                             <div class="i1xLmh">
                                 <div>
                                     <div class="y0jyrJ">
-                                        <div class="PzGLCh">Tran Truong (+84) 866153730</div><div class="a9c4OR">@lstInvoiceDetails.address</div>
+                                        @{ var buyer = ViewBag.delivery as WebAPI_CoffeeShop.Models.ModelView.DeliveryInfoView; }
+                                        <div class="PzGLCh">@(buyer?.name) @(string.IsNullOrWhiteSpace(buyer?.phone) || buyer.phone == "BLANK" ? "" : "(" + buyer.phone + ")")</div><div class="a9c4OR">@lstInvoiceDetails.address</div>
                                     </div>
                                 </div>
                             </div>

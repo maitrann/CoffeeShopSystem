@@ -15,6 +15,16 @@ namespace WebAPI_CoffeeShop.Controllers
     {
         IAccountRepository _accountRepository = new AccountRepository();
         [HttpGet]
+        public DeliveryInfoView GetDeliveryInfo(int idAccount)
+        {
+            return _accountRepository.GetDeliveryInfo(idAccount);
+        }
+        [HttpPost]
+        public AddressView AddAddress(int idAccount, [FromBody] string address)
+        {
+            return _accountRepository.AddAddress(idAccount, address);
+        }
+        [HttpGet]
         public bool CheckAccountExistUsername(string username)
         {
             return _accountRepository.CheckAccountExistUsername(username);

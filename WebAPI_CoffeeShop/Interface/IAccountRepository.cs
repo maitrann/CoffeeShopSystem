@@ -15,5 +15,7 @@ namespace WebAPI_CoffeeShop.Interface
         bool CheckAccountExistPhone(string phone);
         AccountView SignUpAccount(Account model);
         AccountView SignInAccount(string email, string password);
+        DeliveryInfoView GetDeliveryInfo(int idAccount);
+        AddressView AddAddress(int idAccount, string address);
     }
 }

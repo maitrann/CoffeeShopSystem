@@ -44,6 +44,7 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                     ViewBag.strIdCart = price.CartIdList;
                     ViewBag.priceTotal = CheckoutPrice.Money(price.Total);
                     ViewBag.pricing = price;
+                    ViewBag.delivery = AccountDao.Instance.GetDeliveryInfo(idAccount);
                     return View();
                 }
                 else
@@ -89,6 +90,27 @@ namespace WebMVC_CoffeeShopSystem.Controllers
             return CheckoutPricing.Calculate(groups, vouchers, cafenaVoucherId, DateTime.Today);
         }
 
+        /// <summary>
+        /// Returns the address to ship to: a saved address of this account, or the typed one after saving it.
+        /// Null when nothing usable was given. The invoice keeps the text of the address.
+        /// </summary>
+        private string ResolveDeliveryAddress(int idAccount, string requested)
+        {
+            var text = (requested ?? "").Trim();
+            if (text.Length == 0)
+            {
+                return null;
+            }
+            var info = AccountDao.Instance.GetDeliveryInfo(idAccount);
+            var saved = info?.addresses?.FirstOrDefault(a => a.address == text);
+            if (saved != null)
+            {
+                return saved.address;
+            }
+            var added = AccountDao.Instance.AddAddress(idAccount, text);
+            return added?.address;
+        }
+
         // Amount fields (priceTotal, priceSupp, priceAdmin, fee, quantity, lsIdSupplier) are still accepted so old
         // links do not break, but they are ignored: the order is priced again on the server from the cart ids and vouchers.
         public ActionResult PaymentWithPaypal(string priceTotal, string address, string idVoucherS, string idVoucherA, string quantity, string lsIdCart,
@@ -126,6 +148,14 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                     {
                         return Redirect("/Cart");
                     }
+                    // The delivery address must be one of the account's saved addresses, or a new one that is saved now.
+                    var deliveryAddress = ResolveDeliveryAddress(payCookie["userId"].ToString().AsInt(), address);
+                    if (deliveryAddress == null)
+                    {
+                        TempData["checkoutError"] = "Please enter a delivery address.";
+                        return Redirect("/CheckOut?lsCartCheckout=" + Url.Encode(lsIdCart ?? "") + "&lsIdVoucherSupp=" + Url.Encode(idVoucherS ?? "") + "&idVoucherCafe=" + Url.Encode(idVoucherA ?? ""));
+                    }
+                    address = deliveryAddress;
                     // Everything stored for the invoice comes from the server-side price, never from the query string.
                     priceTotal = CheckoutPrice.Money(price.Total);
                     idVoucherS = price.SupplierVoucherIds;

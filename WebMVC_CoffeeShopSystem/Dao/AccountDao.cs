@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -48,6 +48,14 @@ namespace WebMVC_CoffeeShopSystem.Dao
         public AccountView SignInAccount(string email, string password)
         {
             return AccountCall.Instance.SignInAccount(email, password);
+        }
+        public DeliveryInfoView GetDeliveryInfo(int idAccount)
+        {
+            return AccountCall.Instance.GetDeliveryInfo(idAccount);
+        }
+        public AddressView AddAddress(int idAccount, string address)
+        {
+            return AccountCall.Instance.AddAddress(idAccount, address);
         }
     }
 }

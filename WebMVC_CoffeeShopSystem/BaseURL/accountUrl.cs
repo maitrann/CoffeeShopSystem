@@ -7,5 +7,7 @@ namespace WebMVC_CoffeeShopSystem.BaseURL
         public static string CheckAccountExistPhone = stringUrl.Build("api/AccountAPI/CheckAccountExistPhone");
         public static string SignUpAccount = stringUrl.Build("api/AccountAPI/SignUpAccount");
         public static string SignInAccount = stringUrl.Build("api/AccountAPI/SignInAccount");
+        public static string GetDeliveryInfo = stringUrl.Build("api/AccountAPI/GetDeliveryInfo");
+        public static string AddAddress = stringUrl.Build("api/AccountAPI/AddAddress");
     }
 }

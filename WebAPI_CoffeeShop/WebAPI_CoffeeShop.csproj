@@ -138,6 +138,7 @@
     <Compile Include="Interface\IWatchListRepository.cs" />
     <Compile Include="Models\GoogleAccount.cs" />
     <Compile Include="Models\ModelView\AccountView.cs" />
+    <Compile Include="Models\ModelView\DeliveryInfoView.cs" />
     <Compile Include="Models\ModelView\BlogView.cs" />
     <Compile Include="Models\ModelView\CartView.cs" />
     <Compile Include="Models\ModelView\CategoryView.cs" />
