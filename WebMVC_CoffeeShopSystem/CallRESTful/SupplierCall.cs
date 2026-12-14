@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +32,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             Supplier prodInfo = new Supplier();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(supplierUrl.RegiterSupplier, model).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -48,7 +48,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = false;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(supplierUrl.checkExistEmail + "?emailRegis=" + Uri.EscapeDataString(emailRegis ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -64,7 +64,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = false;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(supplierUrl.checkExistPhone + "?phoneRegis=" + Uri.EscapeDataString(phoneRegis ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -80,7 +80,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = false;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(supplierUrl.checkPasswordWithEmail + "?email=" + Uri.EscapeDataString(email ?? string.Empty) + "&password=" + Uri.EscapeDataString(password ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -96,7 +96,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             SupplierView prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(supplierUrl.getSupplierLog + "?email=" + Uri.EscapeDataString(email ?? string.Empty) + "&password=" + Uri.EscapeDataString(password ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -112,7 +112,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             SupplierView prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(supplierUrl.GetSupplierById + "?idSupplier=" + idSupplier).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

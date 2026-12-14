@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +32,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<Review> prodInfo = new List<Review>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(reviewUrl.GetReviewsOfProduct + "?idProduct=" + idProduct).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -48,7 +48,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             double? avgReview = 0;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(reviewUrl.avgReviewOfProduct + "?idProduct=" + idProduct).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -64,7 +64,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             int avgReview = 0;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(reviewUrl.countReviewOfProduct + "?idProduct=" + idProduct).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

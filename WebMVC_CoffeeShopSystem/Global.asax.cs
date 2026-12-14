@@ -17,5 +17,12 @@ namespace WebMVC_CoffeeShopSystem
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        protected void Application_BeginRequest()
+        {
+            // Plain userInfo/supplierInfo cookies from the browser are never trusted; they are rebuilt from the
+            // signed, encrypted sign-in cookies (see Utilities/AuthCookie.cs).
+            Utilities.AuthCookie.RestoreLegacyCookies(Request);
+        }
     }
 }

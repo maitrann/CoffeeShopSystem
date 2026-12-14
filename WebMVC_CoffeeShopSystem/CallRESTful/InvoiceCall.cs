@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +32,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<InvoiceView> prodInfo = new List<InvoiceView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(invoiceUrl.GetAllInvoice + "?idAccount=" + idAccount).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -48,7 +48,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             InvoiceView prodInfo = new InvoiceView();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(invoiceUrl.GetInvoiceDetails + "?idAccount=" + idAccount+"&idInvoice="+idInvoice).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -63,7 +63,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(invoiceUrl.InsertInvoice, model).GetAwaiter().GetResult();
             }
@@ -73,7 +73,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<InvoiceSupplierView> prodInfo = new List<InvoiceSupplierView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(invoiceUrl.GetInvoiceOfSupplier + "?idSupplier=" + idSupplier).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +31,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<WatchListView> prodInfo = new List<WatchListView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(watchListUrl.GetWatchList + "?idAccount=" + idAccount).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -47,7 +47,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool flag = new bool();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(watchListUrl.InsertWatchList, model).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -62,7 +62,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(watchListUrl.RemoveWatchList + "?id=" + id).GetAwaiter().GetResult();
             }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,7 +30,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<CategoryView> prodInfo = new List<CategoryView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(categoryUrl.GetMenuCategory).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +32,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<BlogView> prodInfo = new List<BlogView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(blogUrl.GetBlog).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -48,7 +48,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<BlogView> prodInfo = new List<BlogView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(blogUrl.SearchBlogByKeyword + "?keyword=" + Uri.EscapeDataString(keyword ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -64,7 +64,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             BlogView prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(blogUrl.GetBlogById + "?idBlog=" + idBlog).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -80,7 +80,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<CommentBlogView> prodInfo = new List<CommentBlogView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(blogUrl.GetCommentBlogById + "?id=" + id).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -96,7 +96,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             Comment_SubC_Type_Result comment = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(blogUrl.InsertCommentBlog, model).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

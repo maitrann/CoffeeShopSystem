@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +31,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             Voucher prodInfo = new Voucher();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                 HttpResponseMessage Res = client.GetAsync(voucherUrl.CartAutoOneVoucherToSelect + "?userCreate=" + userCreate+ "&priceCartSupp="+priceCartSupp).GetAwaiter().GetResult();
@@ -48,7 +48,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<Voucher> prodInfo = new List<Voucher>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                 HttpResponseMessage Res = client.GetAsync(voucherUrl.CartGetVoucherToSelect + "?userCreate=" + userCreate + "&priceCartSupp=" + priceCartSupp).GetAwaiter().GetResult();
@@ -66,7 +66,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             Voucher prodInfo = new Voucher();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                 HttpResponseMessage Res = client.GetAsync(voucherUrl.CartIntroVoucherToSelect + "?userCreate=" + userCreate + "&priceCartSupp=" + priceCartSupp).GetAwaiter().GetResult();
@@ -83,7 +83,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<Voucher> prodInfo = new List<Voucher>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                 HttpResponseMessage Res = client.GetAsync(voucherUrl.GetVoucherByMulIdVoucher + "?idVoucher=" + Uri.EscapeDataString(idVoucher ?? string.Empty)).GetAwaiter().GetResult();

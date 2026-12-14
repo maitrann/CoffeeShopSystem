@@ -103,10 +103,12 @@
       <DependentUpon>CoffeeShopSystemModel.edmx</DependentUpon>
       <LastGenOutput>CoffeeShopSystemModel.cs</LastGenOutput>
     </Content>
+    <Content Include="AppSettings.local.example.config" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="App_Start\ApiKeyHandler.cs" />
     <Compile Include="Controllers\AccountAPIController.cs" />
     <Compile Include="Controllers\BlogAPIController.cs" />
     <Compile Include="Controllers\CartAPIController.cs" />

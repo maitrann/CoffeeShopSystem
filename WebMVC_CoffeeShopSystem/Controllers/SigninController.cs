@@ -11,6 +11,7 @@ using System.Xml.Linq;
 using WebAPI_CoffeeShop.Models.ModelView;
 using WebAPI_CoffeeShop.Utilities;
 using WebMVC_CoffeeShopSystem.Dao;
+using WebMVC_CoffeeShopSystem.Utilities;
 
 namespace WebMVC_CoffeeShopSystem.Controllers
 {
@@ -45,13 +46,7 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                     TempData["msgSignin"] = "false";
                     return RedirectToAction("Index");
                 }
-                HttpCookie userInfo = new HttpCookie("userInfo");
-                userInfo["userId"] = signup.id.ToString();
-                userInfo["userName"] = signup.name.ToString();
-                userInfo.HttpOnly = true;
-                userInfo.Secure = Request.IsSecureConnection;
-                userInfo.SameSite = SameSiteMode.Lax;
-                Response.Cookies.Add(userInfo);
+                AuthCookie.SignInUser(Response, Request, signup.id, signup.name);
 
                 return RedirectToAction("Index", "Home");
             }
@@ -80,13 +75,7 @@ namespace WebMVC_CoffeeShopSystem.Controllers
             AccountView check = AccountDao.Instance.SignInAccount(email, password);
             if (check != null)
             {
-                HttpCookie userInfo = new HttpCookie("userInfo");
-                userInfo["userId"] = check.id.ToString();
-                userInfo["userName"] = check.name.ToString();
-                userInfo.HttpOnly = true;
-                userInfo.Secure = Request.IsSecureConnection;
-                userInfo.SameSite = SameSiteMode.Lax;
-                Response.Cookies.Add(userInfo);
+                AuthCookie.SignInUser(Response, Request, check.id, check.name);
                 return "True";
             }
             else
@@ -102,14 +91,7 @@ namespace WebMVC_CoffeeShopSystem.Controllers
         [Route("Logout")]
         public ActionResult Logout()
         {
-            HttpCookie myCookie = new HttpCookie("userInfo");
-            //Here, we are setting the time to a previous time.
-            //When the browser detect it next time, it will be deleted automatically.
-            myCookie.Expires = DateTime.Now.AddDays(-1d);
-            myCookie.HttpOnly = true;
-            myCookie.Secure = Request.IsSecureConnection;
-            myCookie.SameSite = SameSiteMode.Lax;
-            Response.Cookies.Add(myCookie);
+            AuthCookie.SignOutUser(Response, Request);
             return RedirectToAction("Index", "Home");
         }
         public string CheckAccountExistUsername(string username)

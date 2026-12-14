@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +34,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             using (var client = new HttpClient())
             {
                 //Passing service base url
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 //Define request data format
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 //Sending request to find web api REST service resource getProducts using HttpClient
@@ -56,7 +56,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             ProductView prodInfo = new ProductView();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                 HttpResponseMessage Res = client.GetAsync(productUrl.getDetailsProduct + "?idProd=" + idProd).GetAwaiter().GetResult();
@@ -74,7 +74,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<ProductView> prodInfo = new List<ProductView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(productUrl.SearchProductsByKeyWord + "?keyword=" + Uri.EscapeDataString(keyword ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -90,7 +90,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<ProductView> prodInfo = new List<ProductView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(productUrl.SearchProductsByCategory + "?lsIdCategory=" + Uri.EscapeDataString(lsIdCategory ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -106,7 +106,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<ProductView> prodInfo = new List<ProductView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(productUrl.SearchProductsByPrice + "?typePrice=" + typePrice).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -122,7 +122,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<ProductView> prodInfo = new List<ProductView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(productUrl.SearchProductsBySupplier + "?idSupplier=" + idSupplier).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

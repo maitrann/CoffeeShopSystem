@@ -12,8 +12,8 @@ namespace WebMVC_CoffeeShopSystem.Areas.Supplier.Controllers
         // GET: Supplier/Login
         public ActionResult Index()
         {
-            HttpCookie supplierInfo = new HttpCookie("supplierInfo");
-            if (supplierInfo.Value != null)
+            // Already signed in (the trusted cookie is restored from the protected one in Global.asax).
+            if (Request.Cookies["supplierInfo"] != null)
             {
                 return RedirectToAction("Index", "Dashboard");
             }
@@ -51,13 +51,7 @@ namespace WebMVC_CoffeeShopSystem.Areas.Supplier.Controllers
             var log = SupplierDao.Instance.getSupplierLog(email, password);
             if (log != null)
             {
-                HttpCookie supplierInfo = new HttpCookie("supplierInfo");
-                supplierInfo["supplierId"] = log.id.ToString();
-                supplierInfo["supplierEmail"] = log.email.ToString();
-                supplierInfo.HttpOnly = true;
-                supplierInfo.Secure = Request.IsSecureConnection;
-                supplierInfo.SameSite = SameSiteMode.Lax;
-                Response.Cookies.Add(supplierInfo);
+                WebMVC_CoffeeShopSystem.Utilities.AuthCookie.SignInSupplier(Response, Request, log.id, log.email);
                 return "True";
             }
             else

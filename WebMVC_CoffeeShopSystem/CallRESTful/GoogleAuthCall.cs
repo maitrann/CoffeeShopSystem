@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +31,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             string prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(googleAuthUrl.connectGoogleAuth).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -47,7 +47,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             GoogleAccount prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = await client.GetAsync(googleAuthUrl.GoogleLoginCallBack + "?code=" + Uri.EscapeDataString(code ?? string.Empty));
                 if (Res.IsSuccessStatusCode)

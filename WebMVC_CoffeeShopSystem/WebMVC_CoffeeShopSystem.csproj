@@ -250,6 +250,8 @@
     <Compile Include="Dao\ProductDao.cs" />
     <Compile Include="Dao\VoucherDao.cs" />
     <Compile Include="Utilities\CheckoutPricing.cs" />
+    <Compile Include="Utilities\AuthCookie.cs" />
+    <Compile Include="Utilities\ApiKey.cs" />
     <Compile Include="Utilities\PaypalConfiguration.cs" />
     <Compile Include="Utilities\SendMailKit.cs" />
   </ItemGroup>
@@ -968,6 +970,7 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="AppSettings.local.example.config" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

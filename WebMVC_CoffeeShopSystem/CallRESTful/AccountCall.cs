@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,7 +33,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = true;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(accountUrl.CheckAccountExistUsername + "?username=" + Uri.EscapeDataString(username ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -49,7 +49,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = true;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(accountUrl.CheckAccountExistEmail + "?email=" + Uri.EscapeDataString(email ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -65,7 +65,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             bool prodInfo = true;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(accountUrl.CheckAccountExistPhone + "?phone=" + Uri.EscapeDataString(phone ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -81,7 +81,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             AccountView prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(accountUrl.SignUpAccount, model).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -97,7 +97,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             AccountView prodInfo = null;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(accountUrl.SignInAccount + "?email=" + Uri.EscapeDataString(email ?? string.Empty) + "&password=" + Uri.EscapeDataString(password ?? string.Empty)).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +32,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<CartView> prodInfo = new List<CartView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.GetCart + "?idAccount=" + idAccount).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -47,7 +47,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.PostAsJsonAsync(cartUrl.UpdateInsertCart, model).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -62,7 +62,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.UpdateCart + "?idCart=" + idCart
                     + "&amount=" + amount + "&price=" + price).GetAwaiter().GetResult();
@@ -72,7 +72,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.DeleteCart + "?idCart=" + idCart).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -88,7 +88,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             List<CartView> prodInfo = new List<CartView>();
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.GetCartCheckout + "?idAccount=" + idAccount+ "&lsCartCheckout="+lsCartCheckout).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -104,7 +104,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
             int cart = 0;
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.quantityCartOfUser + "?idAccount=" + idAccount).GetAwaiter().GetResult();
                 if (Res.IsSuccessStatusCode)
@@ -120,7 +120,7 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
         {
             using (var client = new HttpClient())
             {
-                client.DefaultRequestHeaders.Clear();
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 HttpResponseMessage Res = client.GetAsync(cartUrl.UpdateCartCheckout + "?lsIdCart=" + lsIdCart).GetAwaiter().GetResult();
             }
