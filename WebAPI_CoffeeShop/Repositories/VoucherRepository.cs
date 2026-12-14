@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using WebAPI_CoffeeShop.Interface;
 using WebAPI_CoffeeShop.Utilities;
 
@@ -9,87 +8,82 @@ namespace WebAPI_CoffeeShop.Repositories
 {
     public class VoucherRepository : IVoucherRepository
     {
+        /// <summary>
+        /// Vouchers of one owner (0 = Cafena, otherwise the supplier id) that can be used today:
+        /// active and inside their start/end dates (the end date is inclusive).
+        /// </summary>
+        private static IQueryable<Voucher> UsableVouchers(CoffeeShopSystemEntities context, int userCreate)
+        {
+            var today = DateTime.Today;
+            var owner = userCreate.ToString();
+            return context.Vouchers.Where(v => v.isActive == 1 && v.usercreate == owner
+                && (v.startDate == null || v.startDate <= today)
+                && (v.endDate == null || v.endDate >= today));
+        }
+
         public List<Voucher> CartGetVoucherToSelect(int userCreate, decimal? priceCartSupp)
         {
-            List<Voucher> query;
             using (var context = new CoffeeShopSystemEntities())
             {
-                List<Voucher> tempQuery;
-                List<Voucher> canApply = new List<Voucher>();
-                List<Voucher> noCanApply = new List<Voucher>();
-                tempQuery = context.Vouchers.Where(v => v.isActive == 1 & v.usercreate == userCreate.ToString())
-                    .OrderByDescending(v => v.discount).ToList();
-                foreach (var item in tempQuery)
-                {
-                    Voucher itemCanApply = new Voucher();
-                    Voucher itemNoCanApply = new Voucher();
-                    if (priceCartSupp >= item.condition)
-                    {
-                        itemCanApply.id = item.id;
-                        itemCanApply.condition = item.condition;
-                        itemCanApply.discount = item.discount;
-                        itemCanApply.usercreate = item.usercreate;
-                        itemCanApply.startDate = item.startDate;
-                        itemCanApply.endDate = item.endDate;
-                        itemCanApply.isActive = item.isActive;
-                        itemCanApply.used = item.used;
-                        itemCanApply.idenVou = item.idenVou;
-                        canApply.Add(itemCanApply);
-                    }
-                    else
-                    {
-                        itemNoCanApply.id = item.id;
-                        itemNoCanApply.condition = item.condition;
-                        itemNoCanApply.discount = item.discount;
-                        itemNoCanApply.usercreate = item.usercreate;
-                        itemNoCanApply.startDate = item.startDate;
-                        itemNoCanApply.endDate = item.endDate;
-                        itemNoCanApply.isActive = item.isActive;
-                        itemNoCanApply.used = item.used;
-                        itemNoCanApply.idenVou = item.idenVou;
-                        noCanApply.Add(itemNoCanApply);
-                    }
-                }
-                query = new List<Voucher>(canApply.Count() + noCanApply.Count());
-                query.AddRange(canApply);
-                query.AddRange(noCanApply);
+                var usable = UsableVouchers(context, userCreate).OrderByDescending(v => v.discount).ToList();
+                // Vouchers whose minimum is met come first, then the others (shown disabled).
+                var canApply = usable.Where(v => priceCartSupp >= v.condition).Select(Copy);
+                var noCanApply = usable.Where(v => !(priceCartSupp >= v.condition)).Select(Copy);
+                return canApply.Concat(noCanApply).ToList();
             }
-            return query;
         }
+
         public Voucher CartAutoOneVoucherToSelect(int userCreate, decimal? priceCartSupp)
         {
-            Voucher query;
             using (var context = new CoffeeShopSystemEntities())
             {
-                var maxDiscount = context.Vouchers.Where(temp => temp.isActive == 1 & temp.usercreate == userCreate.ToString()
-                & temp.condition <= priceCartSupp).Max(temp => temp.discount);
-
-                query = context.Vouchers.Where(v => v.isActive == 1 & v.usercreate == userCreate.ToString()
-                & v.condition <= priceCartSupp & v.discount == maxDiscount).FirstOrDefault();
+                return UsableVouchers(context, userCreate)
+                    .Where(v => v.condition <= priceCartSupp)
+                    .OrderByDescending(v => v.discount).ThenBy(v => v.condition)
+                    .FirstOrDefault();
             }
-            return query;
         }
+
         public Voucher CartIntroVoucherToSelect(int userCreate, decimal? priceCartSupp)
         {
-            Voucher query;
             using (var context = new CoffeeShopSystemEntities())
             {
-                var minDiscount = context.Vouchers.Where(temp => temp.isActive == 1 & temp.usercreate == userCreate.ToString()
-                & temp.condition > priceCartSupp).Min(temp => temp.discount);
-
-                query = context.Vouchers.Where(v => v.isActive == 1 & v.usercreate == userCreate.ToString()
-                & v.condition > priceCartSupp & v.discount == minDiscount).FirstOrDefault();
+                return UsableVouchers(context, userCreate)
+                    .Where(v => v.condition > priceCartSupp)
+                    .OrderBy(v => v.discount).ThenBy(v => v.condition)
+                    .FirstOrDefault();
             }
-            return query;
         }
+
+        /// <summary>Looks vouchers up by exact id from a comma-separated list (no date filter: callers validate).</summary>
         public List<Voucher> GetVoucherByMulIdVoucher(string idVoucher)
         {
-            List<Voucher> query;
+            var ids = (idVoucher ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim()).Where(s => s.Length > 0).Distinct().ToList();
+            if (ids.Count == 0)
+            {
+                return new List<Voucher>();
+            }
             using (var context = new CoffeeShopSystemEntities())
             {
-                query = context.Vouchers.Where(v => idVoucher.Contains(v.id)).ToList();
+                return context.Vouchers.Where(v => ids.Contains(v.id)).ToList();
             }
-            return query;
+        }
+
+        private static Voucher Copy(Voucher item)
+        {
+            return new Voucher
+            {
+                id = item.id,
+                condition = item.condition,
+                discount = item.discount,
+                usercreate = item.usercreate,
+                startDate = item.startDate,
+                endDate = item.endDate,
+                isActive = item.isActive,
+                used = item.used,
+                idenVou = item.idenVou,
+            };
         }
     }
 }

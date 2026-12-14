@@ -249,6 +249,7 @@
     <Compile Include="Dao\CartDao.cs" />
     <Compile Include="Dao\ProductDao.cs" />
     <Compile Include="Dao\VoucherDao.cs" />
+    <Compile Include="Utilities\CheckoutPricing.cs" />
     <Compile Include="Utilities\PaypalConfiguration.cs" />
     <Compile Include="Utilities\SendMailKit.cs" />
   </ItemGroup>

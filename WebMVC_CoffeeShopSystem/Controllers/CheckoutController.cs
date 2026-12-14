@@ -31,11 +31,19 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                 if (lsCartCheckout != null)
                 {
                     int idAccount = reqCookies["userId"].ToString().AsInt();
-                    ViewBag.lsCartCheckout = callCartDao.GetCartCheckout(idAccount, lsCartCheckout);
-                    ViewBag.lsVoucherOfSupp = callVoucherDao.GetVoucherByMulIdVoucher(lsIdVoucherSupp);
-                    ViewBag.voucherCafe = callVoucherDao.GetVoucherByMulIdVoucher(idVoucherCafe);
-                    ViewBag.strIdCart = lsCartCheckout;
-                    ViewBag.priceTotal = priceTotal;
+                    // priceTotal from the URL is ignored: the server prices the order itself.
+                    List<WebAPI_CoffeeShop.Models.ModelView.CartView> groups;
+                    var price = PriceCheckout(idAccount, lsCartCheckout, lsIdVoucherSupp, idVoucherCafe, out groups);
+                    if (price == null)
+                    {
+                        return Redirect("/Cart");
+                    }
+                    ViewBag.lsCartCheckout = groups;
+                    ViewBag.lsVoucherOfSupp = callVoucherDao.GetVoucherByMulIdVoucher(price.SupplierVoucherIds);
+                    ViewBag.voucherCafe = callVoucherDao.GetVoucherByMulIdVoucher(price.CafenaVoucherId ?? "");
+                    ViewBag.strIdCart = price.CartIdList;
+                    ViewBag.priceTotal = CheckoutPrice.Money(price.Total);
+                    ViewBag.pricing = price;
                     return View();
                 }
                 else
@@ -49,12 +57,45 @@ namespace WebMVC_CoffeeShopSystem.Controllers
             }
 
         }
-        //ObjectInvoice callHandle = new ObjectInvoice();
+        /// <summary>
+        /// Loads the requested carts of this account and prices them on the server.
+        /// Returns null when the list is malformed or any cart is not an open cart of this account.
+        /// </summary>
+        private CheckoutPrice PriceCheckout(int idAccount, string lsIdCart, string supplierVoucherIds, string cafenaVoucherId,
+            out List<WebAPI_CoffeeShop.Models.ModelView.CartView> groups)
+        {
+            groups = null;
+            var requested = CheckoutPricing.ParseIds(lsIdCart);
+            if (idAccount <= 0 || requested == null || requested.Count == 0)
+            {
+                return null;
+            }
+            List<WebAPI_CoffeeShop.Models.ModelView.CartView> loaded = callCartDao.GetCartCheckout(idAccount, string.Join(",", requested));
+            groups = loaded ?? new List<WebAPI_CoffeeShop.Models.ModelView.CartView>();
+            // GetCartCheckout matches ids by substring, so keep only exactly requested carts.
+            foreach (var group in groups)
+            {
+                group.cartViews = (group.cartViews ?? new List<WebAPI_CoffeeShop.Models.ModelView.CartView>())
+                    .Where(c => requested.Contains(c.idCart)).ToList();
+            }
+            groups = groups.Where(g => g.cartViews.Count > 0).ToList();
+            var found = groups.SelectMany(g => g.cartViews).Select(c => c.idCart).Distinct().Count();
+            if (found != requested.Count)
+            {
+                return null;
+            }
+            var voucherIds = string.Join(",", new[] { supplierVoucherIds, cafenaVoucherId }.Where(s => !string.IsNullOrWhiteSpace(s)));
+            List<Voucher> vouchers = callVoucherDao.GetVoucherByMulIdVoucher(voucherIds);
+            return CheckoutPricing.Calculate(groups, vouchers, cafenaVoucherId, DateTime.Today);
+        }
+
+        // Amount fields (priceTotal, priceSupp, priceAdmin, fee, quantity, lsIdSupplier) are still accepted so old
+        // links do not break, but they are ignored: the order is priced again on the server from the cart ids and vouchers.
         public ActionResult PaymentWithPaypal(string priceTotal, string address, string idVoucherS, string idVoucherA, string quantity, string lsIdCart,
             string lsIdSupplier, string priceSupp, string priceAdmin, string fee, string Cancel = null)
         {
             string guid;
-            APIContext apiContext = PaypalConfiguration.GetAPIContext();
+            APIContext apiContext;
             try
             {
                 //A resource representing a Payer that funds a payment Payment Method as paypal
@@ -74,6 +115,29 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                     //here we are generating guid for storing the paymentID received in session
                     //which will be used in the payment execution
 
+                    HttpCookie payCookie = Request.Cookies["userInfo"];
+                    if (payCookie == null)
+                    {
+                        return RedirectToAction("Index", "Signin");
+                    }
+                    List<WebAPI_CoffeeShop.Models.ModelView.CartView> payGroups;
+                    var price = PriceCheckout(payCookie["userId"].ToString().AsInt(), lsIdCart, idVoucherS, idVoucherA, out payGroups);
+                    if (price == null)
+                    {
+                        return Redirect("/Cart");
+                    }
+                    // Everything stored for the invoice comes from the server-side price, never from the query string.
+                    priceTotal = CheckoutPrice.Money(price.Total);
+                    idVoucherS = price.SupplierVoucherIds;
+                    idVoucherA = price.CafenaVoucherId ?? "";
+                    quantity = price.Quantity.ToString();
+                    lsIdCart = price.CartIdList;
+                    lsIdSupplier = price.SupplierIds;
+                    priceSupp = price.SupplierPayouts;
+                    priceAdmin = CheckoutPrice.Money(price.PriceAdmin);
+                    fee = CheckoutPrice.Money(price.Fee);
+
+                    apiContext = PaypalConfiguration.GetAPIContext();
                     guid = Convert.ToString((new Random()).Next(100000));
 
                     //CreatePayment function gives us the payment approval url
@@ -117,12 +181,19 @@ namespace WebMVC_CoffeeShopSystem.Controllers
                     // This function exectues after receving all parameters for the payment
                     guid = Request.Params["guid"];
 
+                    apiContext = PaypalConfiguration.GetAPIContext();
                     var executedPayment = ExecutePayment(apiContext, payerId, Session[guid] as string);
 
                     //callHandle.modelInvoice.idPayment = Session[guid] as string;
 
                     //If executed payment failed then we will show payment failure message to user
                     if (executedPayment.state.ToLower() != "approved")
+                    {
+                        return RedirectToAction("Index", "Home");
+                    }
+                    // The paid amount must be the amount this server asked for.
+                    var paidTotal = executedPayment.transactions?.FirstOrDefault()?.amount?.total;
+                    if (paidTotal == null || paidTotal != Session.Contents["priceTotalSs"] as string)
                     {
                         return RedirectToAction("Index", "Home");
                     }

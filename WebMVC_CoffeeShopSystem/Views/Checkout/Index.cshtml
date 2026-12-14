@@ -819,7 +819,40 @@
 
     }
 
+    // Amounts come from the server-side price (CheckoutPricing); the page only displays them.
     function calPriceVoucher() {
+        @{ var pricing = (WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice)ViewBag.pricing; }
+        @if (pricing != null)
+        {
+            foreach (var s in pricing.Suppliers)
+            {
+                @:$("#priceProdOfSupp-@s.IdSupplier").text("@WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(s.AfterVoucher)");
+                @:$("#priceProdOfSuppFirst-@s.IdSupplier").text("@WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(s.Subtotal)");
+            }
+            @:$("#amountFirst").text("@WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(pricing.Subtotal)");
+            if (pricing.SupplierDiscounts > 0)
+            {
+                @:$("#totalDiscountVouAllSupp").text("- @WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(pricing.SupplierDiscounts)");
+            }
+            else
+            {
+                @:$("#divTotalDiscountVouAllSupp").hide();
+            }
+            if (pricing.CafenaDiscount > 0)
+            {
+                @:$("#totalDiscountVouCafe").text("- @WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(pricing.CafenaDiscount)");
+            }
+            else
+            {
+                @:$("#divTotalDiscountVouCafe").hide();
+            }
+            @:$("#feeService").text("@WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(pricing.Fee)");
+            @:$("#totalPayment").text("@WebMVC_CoffeeShopSystem.Utilities.CheckoutPrice.Money(pricing.Total)");
+        }
+    }
+
+    // Old client-side calculation, kept for reference only (not called).
+    function calPriceVoucherClientSide() {
         var lstPriceOfSupp = document.querySelectorAll(`[id^="price-"]`);
         var amountFirst = 0;
         lstPriceOfSupp.forEach(item => {
