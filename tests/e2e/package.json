@@ -1,0 +1,11 @@
+{
+  "name": "cafena-e2e",
+  "private": true,
+  "description": "End-to-end checks for Cafena (cart, vouchers, checkout pricing, sign-in, API key).",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

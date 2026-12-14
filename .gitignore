@@ -366,3 +366,9 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 AppSettings.local.config
+
+# e2e
+tests/e2e/node_modules/
+tests/e2e/.state.json
+tests/e2e/test-results/
+tests/e2e/playwright-report/
