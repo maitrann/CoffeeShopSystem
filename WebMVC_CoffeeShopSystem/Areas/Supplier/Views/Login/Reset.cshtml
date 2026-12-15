@@ -1,0 +1,63 @@
+@{
+    Layout = null;
+    bool valid = ViewBag.Valid == true;
+    bool done = ViewBag.Done == true;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="referrer" content="no-referrer">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="~/Content/assetsSeller/img/icon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="~/Content/assetsLoginSeller/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/assetsLoginSeller/css/style.css">
+    <title>Choose a new password | Supplier</title>
+</head>
+<body>
+    <div class="d-lg-flex half">
+        <div class="bg order-1 order-md-2" style="background-image: url('/Content/assetsLoginSeller/images/bg_1.jpg');"></div>
+        <div class="contents order-2 order-md-1">
+            <div class="container">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-md-7">
+                        <h3>Choose a new <strong>shop password</strong></h3>
+                        @if (done)
+                        {
+                            <p class="mb-4" id="resetDone">Your password has been changed. You can log in now.</p>
+                            <a class="btn btn-block btn-primary" href="/Supplier/Login">Log in</a>
+                        }
+                        else if (!valid)
+                        {
+                            <p class="mb-4" id="resetInvalid" style="color:red">This link is not valid any more (it was used, it expired, or a newer link was sent).</p>
+                            <a class="btn btn-block btn-primary" href="/Supplier/Login/Forgot">Ask for a new link</a>
+                        }
+                        else
+                        {
+                            if (ViewBag.Error != null)
+                            {
+                                <p id="resetError" style="color:red">@ViewBag.Error</p>
+                            }
+                            using (Html.BeginForm("Reset", "Login", new { area = "Supplier" }, FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@ViewBag.Token" />
+                                <div class="form-group first">
+                                    <label for="password">New password (at least 8 characters)</label>
+                                    <input type="password" class="form-control" minlength="8" maxlength="100" required name="password" id="password" autocomplete="new-password">
+                                </div>
+                                <div class="form-group last mb-4">
+                                    <label for="confirmPassword">Type it again</label>
+                                    <input type="password" class="form-control" minlength="8" maxlength="100" required name="confirmPassword" id="confirmPassword" autocomplete="new-password">
+                                </div>
+                                <button type="submit" class="btn btn-block btn-primary" id="btnReset">Save password</button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

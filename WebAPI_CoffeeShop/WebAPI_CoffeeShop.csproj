@@ -139,6 +139,8 @@
     <Compile Include="Models\GoogleAccount.cs" />
     <Compile Include="Models\ModelView\AccountView.cs" />
     <Compile Include="Models\ModelView\DeliveryInfoView.cs" />
+    <Compile Include="Models\ModelView\SupplierPasswordModels.cs" />
+    <Compile Include="Utilities\SupplierPasswordTokens.cs" />
     <Compile Include="Models\ModelView\BlogView.cs" />
     <Compile Include="Models\ModelView\CartView.cs" />
     <Compile Include="Models\ModelView\CategoryView.cs" />

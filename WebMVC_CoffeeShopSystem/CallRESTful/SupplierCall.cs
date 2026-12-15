@@ -107,6 +107,44 @@ namespace WebMVC_CoffeeShopSystem.CallRESTful
                 return prodInfo;
             }
         }
+        public PasswordTokenResult CreatePasswordToken(string email, string purpose)
+        {
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpResponseMessage Res = client.PostAsJsonAsync(supplierUrl.CreatePasswordToken, new PasswordTokenRequest { email = email, purpose = purpose }).GetAwaiter().GetResult();
+                if (!Res.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+                return JsonConvert.DeserializeObject<PasswordTokenResult>(Res.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+            }
+        }
+        public bool ResetPassword(string token, string password)
+        {
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpResponseMessage Res = client.PostAsJsonAsync(supplierUrl.ResetPassword, new ResetPasswordRequest { token = token, password = password }).GetAwaiter().GetResult();
+                return Res.IsSuccessStatusCode && JsonConvert.DeserializeObject<bool>(Res.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+            }
+        }
+        public bool IsPasswordTokenValid(string token)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                return false;
+            }
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Clear(); WebMVC_CoffeeShopSystem.Utilities.ApiKey.Apply(client);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpResponseMessage Res = client.GetAsync(supplierUrl.IsPasswordTokenValid + "?token=" + Uri.EscapeDataString(token)).GetAwaiter().GetResult();
+                return Res.IsSuccessStatusCode && JsonConvert.DeserializeObject<bool>(Res.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+            }
+        }
         public SupplierView GetSupplierById(int idSupplier)
         {
             SupplierView prodInfo = null;

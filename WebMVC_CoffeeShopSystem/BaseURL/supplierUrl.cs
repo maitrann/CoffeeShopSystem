@@ -8,5 +8,8 @@ namespace WebMVC_CoffeeShopSystem.BaseURL
         public static string checkPasswordWithEmail = stringUrl.Build("api/SupplierAPI/checkPasswordWithEmail");
         public static string getSupplierLog = stringUrl.Build("api/SupplierAPI/getSupplierLog");
         public static string GetSupplierById = stringUrl.Build("api/SupplierAPI/GetSupplierById");
+        public static string CreatePasswordToken = stringUrl.Build("api/SupplierAPI/CreatePasswordToken");
+        public static string ResetPassword = stringUrl.Build("api/SupplierAPI/ResetPassword");
+        public static string IsPasswordTokenValid = stringUrl.Build("api/SupplierAPI/IsPasswordTokenValid");
     }
 }

@@ -372,3 +372,6 @@ tests/e2e/node_modules/
 tests/e2e/.state.json
 tests/e2e/test-results/
 tests/e2e/playwright-report/
+
+# Local mail outbox (contains live one-time links)
+WebMVC_CoffeeShopSystem/App_Data/outbox/

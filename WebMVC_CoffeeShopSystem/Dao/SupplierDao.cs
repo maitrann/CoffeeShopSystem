@@ -56,5 +56,17 @@ namespace WebMVC_CoffeeShopSystem.Dao
         {
             return SupplierCall.Instance.GetSupplierById(idSupplier);
         }
+        public PasswordTokenResult CreatePasswordToken(string email, string purpose)
+        {
+            return SupplierCall.Instance.CreatePasswordToken(email, purpose);
+        }
+        public bool ResetPassword(string token, string password)
+        {
+            return SupplierCall.Instance.ResetPassword(token, password);
+        }
+        public bool IsPasswordTokenValid(string token)
+        {
+            return SupplierCall.Instance.IsPasswordTokenValid(token);
+        }
     }
 }

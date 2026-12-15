@@ -44,5 +44,21 @@ namespace WebAPI_CoffeeShop.Controllers
         {
             return _supplierRepository.GetSupplierById(idSupplier);
         }
+        /// <summary>Returns a one-time link token (or null). Only the MVC site calls this (API key); it never reaches a browser.</summary>
+        [HttpPost]
+        public PasswordTokenResult CreatePasswordToken(PasswordTokenRequest request)
+        {
+            return request == null ? null : _supplierRepository.CreatePasswordToken(request.email, request.purpose);
+        }
+        [HttpPost]
+        public bool ResetPassword(ResetPasswordRequest request)
+        {
+            return request != null && _supplierRepository.ResetPassword(request.token, request.password);
+        }
+        [HttpGet]
+        public bool IsPasswordTokenValid(string token)
+        {
+            return _supplierRepository.IsPasswordTokenValid(token);
+        }
     }
 }

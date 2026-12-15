@@ -16,5 +16,8 @@ namespace WebAPI_CoffeeShop.Interface
 		bool checkPasswordWithEmail(string email, string password);
         SupplierView getSupplierLog(string email, string password);
         SupplierView GetSupplierById(int idSupplier);
+        PasswordTokenResult CreatePasswordToken(string email, string purpose);
+        bool ResetPassword(string token, string newPassword);
+        bool IsPasswordTokenValid(string token);
     }
 }

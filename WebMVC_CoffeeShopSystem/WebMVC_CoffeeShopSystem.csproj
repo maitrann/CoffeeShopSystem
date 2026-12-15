@@ -251,6 +251,7 @@
     <Compile Include="Dao\VoucherDao.cs" />
     <Compile Include="Utilities\CheckoutPricing.cs" />
     <Compile Include="Utilities\AuthCookie.cs" />
+    <Compile Include="Utilities\MailOutbox.cs" />
     <Compile Include="Utilities\ApiKey.cs" />
     <Compile Include="Utilities\PaypalConfiguration.cs" />
     <Compile Include="Utilities\SendMailKit.cs" />
@@ -904,6 +905,8 @@
     <Content Include="Areas\Supplier\Views\Dashboard\Index.cshtml" />
     <Content Include="Areas\Supplier\Views\Revenues\Index.cshtml" />
     <Content Include="Areas\Supplier\Views\Login\Index.cshtml" />
+    <Content Include="Areas\Supplier\Views\Login\Forgot.cshtml" />
+    <Content Include="Areas\Supplier\Views\Login\Reset.cshtml" />
     <Content Include="Content\assetsLoginSeller\css\.DS_Store" />
     <Content Include="Content\assetsLoginSeller\css\bootstrap.min.css.map" />
     <Content Include="Content\assetsLoginSeller\fonts\.DS_Store" />
